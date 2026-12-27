@@ -1,0 +1,3803 @@
+/* ==========================================================================
+   Sigma PAES — Módulo Editorial "Materia y Guías"
+   Canon gráfico de libro matemático clásico (Spivak · Springer UTM · booktabs)
+   Tipografía serif amplia y legible · Portada minimalista · Índice navegable
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&display=swap');
+
+/* ---------- 1) Hub de Capítulos y Mini Portada del Tomo ---------- */
+.book-hub-banner {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.85rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  gap: 1.85rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.book-mini-cover {
+  flex-shrink: 0;
+  width: 152px;
+  height: 210px;
+  background: #FCFBF7;
+  border: 1px solid #CFC4AF;
+  border-radius: 3px 8px 8px 3px;
+  box-shadow:
+    -5px 7px 0 rgba(22, 56, 44, 0.14),
+    0 14px 28px -12px rgba(22, 56, 44, 0.28);
+  display: flex;
+  overflow: hidden;
+}
+
+.book-mini-band {
+  width: 16px;
+  background: #16382C;
+  border-right: 2px solid #A67C37;
+  flex-shrink: 0;
+}
+
+.book-mini-body {
+  flex: 1;
+  padding: 1.25rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.book-mini-series {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #8C6528;
+}
+
+.book-mini-kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: #5C554C;
+  margin-top: auto;
+}
+
+.book-mini-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.08;
+  color: #16382C;
+  margin: 0.2rem 0 0;
+}
+
+.book-mini-rule {
+  width: 34px;
+  height: 1.5px;
+  background: #A67C37;
+  margin: 0.55rem 0;
+}
+
+.book-mini-sub {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 0.72rem;
+  color: #5C554C;
+  margin-bottom: auto;
+}
+
+.book-hub-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.book-hub-kicker-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.chapter-studied-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-pill);
+  padding: 0.18rem 0.62rem;
+}
+
+.book-hub-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(1.65rem, 2.7vw, 2.2rem);
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.12;
+}
+
+.book-hub-desc {
+  margin-top: 0.35rem;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.book-hub-note {
+  margin-top: 0.45rem;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  max-width: 64ch;
+}
+
+.book-hub-actions {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+/* Grilla de capítulos */
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.chapter-card {
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.3rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.24s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chapter-card.is-ready {
+  cursor: pointer;
+}
+
+.chapter-card.is-ready:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.chapter-card.is-studied {
+  border-color: var(--axis-emerald);
+}
+
+.chapter-card.is-upcoming {
+  opacity: 0.75;
+  border-style: dashed;
+  background: var(--bg-canvas);
+}
+
+.chapter-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.chapter-num-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.chapter-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.14rem 0.52rem;
+  border-radius: var(--radius-pill);
+}
+
+.chapter-status-pill.is-ready {
+  color: #7D5817;
+  background: rgba(166, 124, 55, 0.12);
+  border: 1px solid rgba(166, 124, 55, 0.3);
+}
+
+.chapter-status-pill.is-done {
+  color: #FFFDF9;
+  background: var(--color-primary);
+}
+
+.chapter-status-pill.is-soon {
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.chapter-card-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.18;
+}
+
+.chapter-card-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+  flex: 1;
+}
+
+.chapter-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.chapter-card-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.chapter-card-foot {
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ---------- 2) Barra de herramientas ---------- */
+.book-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.book-tabs {
+  display: inline-flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.book-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.book-tab-btn:hover:not(.is-active) {
+  background: var(--bg-canvas);
+  color: var(--color-primary);
+}
+
+.book-tab-btn.is-active {
+  background: var(--color-primary);
+  color: #FFFDF9;
+}
+
+.book-toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.book-study-btn.is-studied {
+  background: var(--axis-emerald-soft);
+  border-color: var(--axis-emerald);
+  color: var(--axis-emerald);
+}
+
+/* ---------- 3) Layout de Lector (TOC Sticky + Página de Libro) ---------- */
+.book-reader-layout {
+  display: grid;
+  grid-template-columns: 242px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.book-toc-aside {
+  position: sticky;
+  top: 78px;
+}
+
+.book-toc-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem 0.85rem;
+  box-shadow: var(--shadow-xs);
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+}
+
+.book-toc-card-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0 0.45rem 0.45rem;
+}
+
+.book-toc-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.book-toc-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.48rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.36rem 0.45rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.32;
+  transition: background-color 0.16s, color 0.16s;
+}
+
+.book-toc-link:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.toc-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #8C6528;
+  min-width: 26px;
+}
+
+.book-toc-chapters {
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.book-toc-ch-btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.38rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.book-toc-ch-btn:hover {
+  background: var(--bg-canvas);
+  color: var(--color-primary);
+}
+
+.book-toc-ch-btn.is-current {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* Hoja de lectura editorial (tipografía Newsreader grande y aireada) */
+.book-paper-stage {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  color: #1E1B18;
+  background: #FFFDF9;
+  border: 1px solid #DFD5C3;
+  border-radius: 6px;
+  padding: 2.2rem 2.75rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 2.3rem;
+  min-width: 0;
+}
+
+.book-paper-stage--wide {
+  padding: 2.2rem 2.6rem;
+}
+
+/* ---------- 4) Portada Minimalista Web (Springer UTM / Spivak) ---------- */
+.book-web-cover {
+  background: #FCFBF7;
+  border: 1px solid #D8CEBC;
+  border-radius: 3px;
+  display: flex;
+  overflow: hidden;
+  min-height: 560px;
+  box-shadow: 0 18px 40px -22px rgba(22, 56, 44, 0.28);
+}
+
+.book-web-cover-band {
+  width: 30px;
+  background: #16382C;
+  border-right: 3px solid #A67C37;
+  flex-shrink: 0;
+}
+
+.book-web-cover-sheet {
+  position: relative;
+  flex: 1;
+  padding: 3.4rem 3.2rem 2.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.book-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  opacity: 0.9;
+}
+
+.book-corner--tl { top: 18px; left: 20px; }
+.book-corner--tr { top: 18px; right: 20px; }
+.book-corner--bl { bottom: 18px; left: 20px; }
+.book-corner--br { bottom: 18px; right: 20px; }
+
+.book-cover-series {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #16382C;
+}
+
+.book-cover-hairline {
+  width: 100%;
+  height: 1px;
+  background: #A67C37;
+  margin-top: 0.85rem;
+}
+
+.book-cover-center {
+  margin: auto 0;
+  padding: 2rem 0;
+}
+
+.book-cover-volume {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8C6528;
+  margin-bottom: 0.8rem;
+}
+
+.book-cover-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(2.5rem, 4.6vw, 3.6rem);
+  font-weight: 700;
+  color: #16382C;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.book-cover-sub {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: #4A433B;
+  max-width: 46ch;
+  margin: 1rem auto 0;
+}
+
+.book-cover-art {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+  margin: 2rem auto 0;
+}
+
+.book-cover-bottom .book-cover-hairline {
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+}
+
+.book-cover-publisher {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.8rem;
+  color: #5C554C;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.book-cover-publisher strong {
+  color: #16382C;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- 5) Índice Inline y Nota de Objetivos ---------- */
+.book-inline-toc {
+  padding: 1.2rem 0 1.4rem;
+  border-top: 2px solid #16382C;
+  border-bottom: 1.5px solid #16382C;
+}
+
+.book-inline-toc-lbl {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #16382C;
+  margin-bottom: 0.85rem;
+}
+
+.book-inline-toc-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+
+.book-inline-toc-row {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  text-align: left;
+  padding: 0.28rem 0.3rem;
+  border-radius: 4px;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.06rem;
+  color: #1E1B18;
+}
+
+.book-inline-toc-row:hover {
+  background: #F4EFE6;
+  color: #16382C;
+}
+
+.book-inline-toc-row .num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #8C6528;
+  min-width: 34px;
+}
+
+.book-inline-toc-row .dots {
+  flex: 1;
+  border-bottom: 1px dotted #C6BAA5;
+  transform: translateY(-4px);
+}
+
+.book-inline-toc-row .go {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.76rem;
+  color: #787066;
+}
+
+.book-objectives-note {
+  padding: 1rem 1.35rem;
+  background: #FAF7F0;
+  border-top: 1px solid #C8B07A;
+  border-bottom: 1px solid #C8B07A;
+}
+
+.book-objectives-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8C6528;
+  margin-bottom: 0.55rem;
+}
+
+.book-objectives-note ul {
+  margin: 0;
+  padding-left: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  font-size: 1.04rem;
+  line-height: 1.68;
+}
+
+/* ---------- 6) Secciones, Entornos amsthm y Tablas booktabs ---------- */
+.book-section {
+  scroll-margin-top: 86px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.book-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.45rem;
+  border-bottom: 1.5px solid #16382C;
+}
+
+.book-sec-head h2 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.72rem;
+  font-weight: 700;
+  color: #16382C;
+  line-height: 1.22;
+  margin: 0;
+}
+
+.book-sec-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #8C6528;
+  margin-right: 0.35rem;
+}
+
+.book-sec-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.book-back-toc {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #787066;
+  white-space: nowrap;
+}
+
+.book-back-toc:hover {
+  color: #16382C;
+}
+
+.book-sec-lead {
+  font-style: italic;
+  font-size: 1.06rem;
+  color: #5C554C;
+  line-height: 1.62;
+  margin: -0.35rem 0 0;
+}
+
+.book-p {
+  font-size: 1.14rem;
+  line-height: 1.82;
+  color: #1E1B18;
+  margin: 0;
+}
+
+.book-list {
+  margin: 0;
+  padding-left: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 1.1rem;
+  line-height: 1.74;
+}
+
+/* Entornos clásicos (Definición / Propiedad / Estrategia) */
+.book-env {
+  padding: 0.95rem 1.25rem;
+  margin: 0.2rem 0;
+}
+
+.book-env--def {
+  border-left: 3px solid #16382C;
+  background: #F4F7F5;
+}
+
+.book-env--prop {
+  border-top: 1px solid #C8B07A;
+  border-bottom: 1px solid #C8B07A;
+  background: #FAF7F0;
+}
+
+.book-env--strat {
+  border-left: 3px solid #7D2638;
+  background: #FAF3F4;
+}
+
+.book-env-head {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #16382C;
+  margin-bottom: 0.42rem;
+}
+
+.book-env--prop .book-env-head { color: #8C6528; }
+.book-env--strat .book-env-head { color: #7D2638; }
+
+.book-env-body {
+  font-size: 1.09rem;
+  line-height: 1.76;
+  color: #1E1B18;
+}
+
+.book-display-formula {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid #A67C37;
+  border-bottom: 1px solid #A67C37;
+  background: #FCFBF7;
+  text-align: center;
+  overflow-x: auto;
+  font-size: 1.12rem;
+}
+
+.book-display-lbl {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8C6528;
+  margin-bottom: 0.35rem;
+}
+
+/* Tablas estilo LaTeX booktabs */
+.book-table-caption {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #16382C;
+  margin-bottom: 0.45rem;
+}
+
+.book-table-scroll {
+  overflow-x: auto;
+}
+
+.book-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid #16382C;
+  border-bottom: 2px solid #16382C;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.book-table thead th {
+  text-align: left;
+  font-weight: 700;
+  color: #16382C;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #16382C;
+  background: transparent;
+}
+
+.book-table tbody td {
+  padding: 0.62rem 0.75rem;
+  border-bottom: 1px solid #E6DEC8;
+  vertical-align: top;
+}
+
+.book-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.book-figure {
+  margin: 0.4rem 0;
+}
+
+.book-svg-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.book-figure figcaption {
+  margin-top: 0.5rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.86rem;
+  color: #5C554C;
+  text-align: center;
+  font-style: italic;
+}
+
+/* ---------- 7) Ejemplos, DEMRE, Errores Frecuentes, Autoevaluación ---------- */
+.book-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.book-example,
+.book-demre,
+.book-qc {
+  padding-top: 0.95rem;
+  border-top: 1.5px solid #16382C;
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+}
+
+.book-demre {
+  border-top: 2px solid #7D2638;
+}
+
+.book-example-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.book-example-head h3 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: #16382C;
+  margin: 0;
+}
+
+.book-demre .book-example-head h3 {
+  color: #7D2638;
+}
+
+.book-diff-label {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8C6528;
+}
+
+.book-demre-source {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.8rem;
+  color: #6B6257;
+  font-style: italic;
+}
+
+.book-example-stmt {
+  font-size: 1.1rem;
+  line-height: 1.76;
+  color: #1E1B18;
+}
+
+.book-demre-fig {
+  text-align: center;
+  padding: 0.6rem;
+}
+
+.book-demre-fig img {
+  max-width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+}
+
+.book-demre-opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.25rem;
+  padding: 0.35rem 0;
+}
+
+.book-demre-opt {
+  font-size: 1.04rem;
+  line-height: 1.55;
+  padding: 0.38rem 0.6rem;
+  border-radius: 4px;
+}
+
+.book-demre-opt.is-key {
+  background: #EDF4F0;
+  border-left: 3px solid #16382C;
+}
+
+.book-key-mark {
+  font-family: 'IBM Plex Sans', sans-serif;
+  color: #16382C;
+  font-size: 0.82rem;
+  margin-left: 0.35rem;
+}
+
+.book-opt-img {
+  max-width: 100%;
+  max-height: 120px;
+  object-fit: contain;
+  display: block;
+  margin-top: 0.35rem;
+}
+
+.book-guide-hint {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.9rem;
+  color: #7D5817;
+  background: #FAF6EC;
+  border-left: 3px solid #A67C37;
+  padding: 0.48rem 0.8rem;
+}
+
+.book-example-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.book-sol-toggle {
+  font-family: 'IBM Plex Sans', sans-serif;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+.book-ans-chip {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.9rem;
+  color: #16382C;
+  padding: 0.25rem 0.7rem;
+  background: #EDF4F0;
+  border-radius: 4px;
+}
+
+.book-solution-drawer {
+  padding: 0.8rem 0 0.4rem 1.15rem;
+  border-left: 2px solid #D8CEBC;
+  display: flex;
+  flex-direction: column;
+  gap: 0.58rem;
+}
+
+.book-sol-heading {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: #16382C;
+}
+
+.book-step-item {
+  font-size: 1.06rem;
+  line-height: 1.72;
+  color: #1E1B18;
+}
+
+.book-takeaway-box {
+  margin-top: 0.3rem;
+  padding: 0.55rem 0.85rem;
+  background: #FAF7F0;
+  border-left: 3px solid #A67C37;
+  font-size: 0.98rem;
+  line-height: 1.58;
+}
+
+.book-qed {
+  text-align: right;
+  font-size: 1rem;
+  color: #16382C;
+  line-height: 1;
+}
+
+.book-sol-svg svg {
+  max-width: 560px;
+  margin: 0.35rem auto;
+}
+
+/* Errores frecuentes (SIN selector descendiente `span` que rompa KaTeX) */
+.book-traps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.book-trap {
+  border-top: 2px solid #7D2638;
+  border-bottom: 1px solid #DFD5C3;
+  padding: 0.9rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.book-trap-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #1E1B18;
+  margin: 0;
+}
+
+.book-trap-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.book-trap-bad,
+.book-trap-good {
+  padding: 0.6rem 0.75rem;
+  border-radius: 4px;
+}
+
+.book-trap-bad {
+  background: #F9EFF1;
+  border-left: 3px solid #7D2638;
+}
+
+.book-trap-good {
+  background: #EDF4F0;
+  border-left: 3px solid #16382C;
+}
+
+.book-trap-label {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.book-trap-bad .book-trap-label { color: #7D2638; }
+.book-trap-good .book-trap-label { color: #16382C; }
+
+.book-trap-math {
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: #1E1B18;
+}
+
+.book-trap-exp {
+  font-size: 0.98rem;
+  color: #4D463E;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Autoevaluación rápida */
+.book-qc-prompt {
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: #1E1B18;
+}
+
+.book-qc-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.book-qc-opt {
+  text-align: left;
+  background: #FCFBF7;
+  border: 1px solid #D8CEBC;
+  border-radius: 5px;
+  padding: 0.62rem 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.04rem;
+  transition: border-color 0.16s, background-color 0.16s;
+}
+
+.book-qc-opt:hover {
+  border-color: #16382C;
+}
+
+.book-qc-opt.is-correct {
+  background: #EDF4F0;
+  border-color: #16382C;
+  color: #16382C;
+  font-weight: 600;
+}
+
+.book-qc-opt.is-wrong {
+  background: #F9EFF1;
+  border-color: #7D2638;
+  color: #7D2638;
+}
+
+.book-qc-feedback {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  padding: 0.65rem 0.9rem;
+  border-radius: 4px;
+}
+
+.book-qc-feedback.is-ok {
+  background: #EDF4F0;
+  border-left: 3px solid #16382C;
+  color: #16382C;
+}
+
+.book-qc-feedback.is-err {
+  background: #F9EFF1;
+  border-left: 3px solid #7D2638;
+  color: #7D2638;
+}
+
+/* Fórmulas web */
+.book-formulas-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.book-formula-group-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: #16382C;
+  margin: 0 0 0.4rem;
+}
+
+.book-formula-table .fname { width: 32%; font-weight: 600; color: #363029; }
+.book-formula-table .fexpr { width: 42%; font-size: 1.05rem; color: #16382C; }
+.book-formula-table .fnote { width: 26%; color: #6B6257; font-size: 0.9rem; }
+
+/* Pestañas Formulario y Guía */
+.book-tab-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  border-bottom: 1.5px solid #16382C;
+}
+
+.book-tab-head h2 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.72rem;
+  color: #16382C;
+  margin: 0.3rem 0 0.2rem;
+}
+
+.book-tab-head p {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.92rem;
+  color: #5C554C;
+  max-width: 60ch;
+}
+
+.book-tab-head-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.book-guide-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Pie de capítulo */
+.book-bottom-cta {
+  background: #FCFBF7;
+  border-top: 2px solid #16382C;
+  border-bottom: 2px solid #16382C;
+  padding: 1.4rem 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.book-bottom-cta h3 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.38rem;
+  color: #16382C;
+  margin: 0 0 0.2rem;
+}
+
+.book-bottom-cta p {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.9rem;
+  color: #5C554C;
+  max-width: 50ch;
+  margin: 0;
+}
+
+.book-bottom-cta-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.book-prev-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+/* ==========================================================================
+   ESTILOS DE IMPRESIÓN / PDF EDITORIAL (.book-pdf-*)
+   Márgenes de libro · Letra grande 11.8pt serif · Enlaces internos clicables
+   ========================================================================== */
+#book-pdf-root {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-size: 11.8pt;
+  line-height: 1.66;
+  color: #1E1B18;
+  background: #FFFFFF;
+}
+
+/* Portada minimalista A4 */
+.book-pdf-cover {
+  page: cover;
+  page-break-after: always;
+  break-after: page;
+  background: #FCFBF7;
+  border: none;
+  margin: 0;
+  width: 210mm;
+  height: 297mm;
+  min-height: 297mm;
+  display: flex;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.book-pdf-cover-band {
+  width: 14mm;
+  background: #16382C;
+  border-right: 1.4mm solid #A67C37;
+  flex-shrink: 0;
+}
+
+.book-pdf-cover-sheet {
+  position: relative;
+  flex: 1;
+  padding: 26mm 22mm 22mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.book-pdf-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+}
+
+.book-pdf-corner--tl { top: 11mm; left: 11mm; }
+.book-pdf-corner--tr { top: 11mm; right: 11mm; }
+.book-pdf-corner--bl { bottom: 11mm; left: 11mm; }
+.book-pdf-corner--br { bottom: 11mm; right: 11mm; }
+
+.book-pdf-cover-series {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 9.5pt;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #16382C;
+}
+
+.book-pdf-cover-hairline {
+  width: 100%;
+  height: 0.8pt;
+  background: #A67C37;
+  margin-top: 8px;
+}
+
+.book-pdf-cover-center {
+  margin: auto 0;
+}
+
+.book-pdf-cover-volume {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 10.5pt;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8C6528;
+  margin-bottom: 12px;
+}
+
+.book-pdf-cover-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 46pt;
+  font-weight: 700;
+  color: #16382C;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.book-pdf-cover-sub {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 14pt;
+  line-height: 1.48;
+  color: #4A433B;
+  max-width: 128mm;
+  margin: 14px auto 0;
+}
+
+.book-pdf-cover-art {
+  width: 112mm;
+  height: auto;
+  display: block;
+  margin: 26px auto 0;
+}
+
+.book-pdf-cover-bottom .book-pdf-cover-hairline {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.book-pdf-cover-publisher {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 9.5pt;
+  color: #5C554C;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.book-pdf-cover-publisher strong {
+  color: #16382C;
+  letter-spacing: 0.04em;
+}
+
+/* Tabla marco con logos discretos de Sigma PAES en las 4 esquinas de cada hoja */
+.book-print-frame {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.book-print-frame > thead {
+  display: table-header-group;
+}
+
+.book-print-frame > tfoot {
+  display: table-footer-group;
+}
+
+.book-running-head,
+.book-running-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 8.5pt;
+  color: #5C554C;
+}
+
+.book-running-head {
+  border-bottom: 0.75pt solid #A67C37;
+  margin-bottom: 14px;
+}
+
+.book-running-foot {
+  border-top: 0.6pt solid #D8CEBC;
+  margin-top: 12px;
+}
+
+.book-running-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.book-running-brand img {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+}
+
+.book-print-content-cell {
+  vertical-align: top;
+}
+
+.book-pdf-page-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+/* Índice clicable en PDF */
+.book-pdf-toc {
+  page-break-after: always;
+  break-after: page;
+  padding-top: 4mm;
+}
+
+.book-pdf-toc-kicker {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #8C6528;
+  margin-bottom: 4px;
+}
+
+.book-pdf-toc-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 26pt;
+  color: #16382C;
+  margin: 0 0 6px;
+  padding-bottom: 8px;
+  border-bottom: 2pt solid #16382C;
+}
+
+.book-pdf-toc-hint {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 9.2pt;
+  color: #6B6257;
+  font-style: italic;
+  margin: 0 0 14px;
+}
+
+.book-pdf-toc-group {
+  margin-bottom: 12px;
+}
+
+.book-pdf-toc-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+  color: #16382C;
+  padding: 5px 0 4px;
+  border-bottom: 1pt solid #C8B07A;
+  margin-bottom: 4px;
+  font-size: 12.5pt;
+}
+
+.book-pdf-toc-group-head .toc-ch-label {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8C6528;
+}
+
+.book-pdf-toc-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  text-decoration: none;
+  color: #1E1B18;
+  font-size: 11pt;
+  line-height: 1.5;
+  padding: 3px 2px;
+}
+
+.book-pdf-toc-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5pt;
+  font-weight: 600;
+  color: #8C6528;
+  min-width: 34px;
+}
+
+.book-pdf-toc-dots {
+  flex: 1;
+  border-bottom: 0.7pt dotted #BBAE97;
+  transform: translateY(-3px);
+}
+
+.book-pdf-toc-kind {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 8.5pt;
+  color: #6B6257;
+  white-space: nowrap;
+}
+
+.book-pdf-toc-page {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.8pt;
+  font-weight: 700;
+  color: #16382C;
+  min-width: 32px;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.book-pdf-toc-page.is-group {
+  font-size: 10.5pt;
+  color: #8C6528;
+}
+
+.book-pdf-toc-dots.is-group {
+  border-bottom: 0.7pt dotted #D8CBAE;
+  transform: translateY(-3px);
+}
+
+/* Apertura limpia de capítulo en PDF */
+.book-pdf-chapter-opener {
+  page-break-before: always;
+  break-before: page;
+  padding: 10mm 0 6mm;
+}
+
+.book-pdf-chapter-opener-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.book-pdf-ch-kicker {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8C6528;
+}
+
+.book-pdf-ch-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 32pt;
+  font-weight: 700;
+  color: #16382C;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.book-pdf-ch-rule {
+  width: 58px;
+  height: 2pt;
+  background: #A67C37;
+  margin: 10px 0 12px;
+}
+
+.book-pdf-ch-sub {
+  font-style: italic;
+  font-size: 12.2pt;
+  color: #4A433B;
+  margin: 0 0 14px;
+}
+
+.book-pdf-objectives-note {
+  padding: 10px 14px;
+  background: #FAF7F0;
+  border-top: 1pt solid #C8B07A;
+  border-bottom: 1pt solid #C8B07A;
+  margin-bottom: 16px;
+  break-inside: avoid;
+}
+
+.book-pdf-objectives-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8C6528;
+  margin-bottom: 5px;
+}
+
+.book-pdf-objectives-note ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 10.6pt;
+  line-height: 1.56;
+}
+
+.book-pdf-sheet-head {
+  border-bottom: 2pt solid #16382C;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.book-pdf-sheet-head h2 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 24pt;
+  color: #16382C;
+  margin: 0 0 4px;
+}
+
+.book-pdf-sheet-head p {
+  font-size: 11pt;
+  color: #4A433B;
+  margin: 0;
+}
+
+/* Secciones y encabezados PDF */
+.book-pdf-section {
+  margin-top: 18px;
+  margin-bottom: 14px;
+}
+
+.book-pdf-sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 4px;
+  border-bottom: 1.2pt solid #16382C;
+  margin: 14px 0 8px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.book-pdf-sec-head h3 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 16.5pt;
+  font-weight: 700;
+  color: #16382C;
+  margin: 0;
+}
+
+.book-pdf-sec-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12pt;
+  font-weight: 600;
+  color: #8C6528;
+  margin-right: 4px;
+}
+
+.book-pdf-back-toc {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 8.2pt;
+  color: #787066;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.book-pdf-sec-lead {
+  font-style: italic;
+  font-size: 10.8pt;
+  color: #5C554C;
+  margin: 0 0 9px;
+}
+
+.book-pdf-p,
+.book-pdf-list {
+  font-size: 11.4pt;
+  line-height: 1.66;
+  margin: 0 0 9px;
+}
+
+.book-pdf-list {
+  padding-left: 19px;
+}
+
+/* Entornos clásicos PDF */
+.book-pdf-env {
+  padding: 9px 13px;
+  margin: 10px 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.book-pdf-env--def {
+  border-left: 2.5pt solid #16382C;
+  background: #F4F7F5;
+}
+
+.book-pdf-env--prop {
+  border-top: 0.9pt solid #C8B07A;
+  border-bottom: 0.9pt solid #C8B07A;
+  background: #FAF7F0;
+}
+
+.book-pdf-env--strat {
+  border-left: 2.5pt solid #7D2638;
+  background: #FAF3F4;
+}
+
+.book-pdf-env-head {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 8.8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #16382C;
+  margin-bottom: 4px;
+}
+
+.book-pdf-env--prop .book-pdf-env-head { color: #8C6528; }
+.book-pdf-env--strat .book-pdf-env-head { color: #7D2638; }
+
+.book-pdf-env-body {
+  font-size: 11pt;
+  line-height: 1.62;
+}
+
+.book-pdf-display-formula {
+  padding: 9px 12px;
+  margin: 10px 0;
+  border-top: 0.9pt solid #A67C37;
+  border-bottom: 0.9pt solid #A67C37;
+  background: #FCFBF7;
+  text-align: center;
+  font-size: 11.2pt;
+  break-inside: avoid;
+}
+
+.book-pdf-display-lbl {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 8.2pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8C6528;
+  margin-bottom: 3px;
+}
+
+/* Tablas booktabs en PDF */
+.book-pdf-table-wrap {
+  margin: 10px 0 12px;
+  break-inside: avoid;
+}
+
+.book-pdf-caption {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 9.2pt;
+  font-weight: 600;
+  color: #16382C;
+  margin-bottom: 4px;
+}
+
+.book-pdf-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1.6pt solid #16382C;
+  border-bottom: 1.6pt solid #16382C;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 9.8pt;
+  line-height: 1.48;
+}
+
+.book-pdf-table thead th {
+  text-align: left;
+  font-weight: 700;
+  color: #16382C;
+  padding: 6px 7px;
+  border-bottom: 0.9pt solid #16382C;
+}
+
+.book-pdf-table tbody td {
+  padding: 5.5px 7px;
+  border-bottom: 0.5pt solid #E6DEC8;
+  vertical-align: top;
+}
+
+.book-pdf-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.book-pdf-figure {
+  margin: 10px 0;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.book-pdf-svg svg {
+  width: 100%;
+  max-width: 168mm;
+  height: auto;
+}
+
+.book-pdf-sol-svg svg {
+  max-width: 135mm;
+  margin: 6px auto 0;
+}
+
+.book-pdf-figure figcaption {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 8.8pt;
+  color: #5C554C;
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* Ejemplos, DEMRE y Guía en PDF */
+.book-pdf-example,
+.book-pdf-demre,
+.book-pdf-guide-item,
+.book-pdf-trap {
+  border-top: 1.2pt solid #16382C;
+  padding: 9px 0 10px;
+  margin-bottom: 13px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.book-pdf-demre {
+  border-top: 1.6pt solid #7D2638;
+}
+
+.book-pdf-trap {
+  border-top: 1.4pt solid #7D2638;
+  border-bottom: 0.6pt solid #DFD5C3;
+}
+
+.book-pdf-example-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 12pt;
+  color: #16382C;
+}
+
+.book-pdf-demre .book-pdf-example-head {
+  color: #7D2638;
+}
+
+.book-pdf-guide-lvl {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 10.5pt;
+  color: #5C554C;
+}
+
+.book-pdf-diff {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8C6528;
+}
+
+.book-pdf-key-inline {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: #16382C;
+}
+
+.book-pdf-source {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 8.5pt;
+  color: #6B6257;
+  font-style: italic;
+  margin-bottom: 5px;
+}
+
+.book-pdf-example-stmt {
+  font-size: 11.2pt;
+  line-height: 1.62;
+  margin-bottom: 6px;
+}
+
+.book-pdf-demre-fig {
+  text-align: center;
+  margin: 6px 0;
+}
+
+.book-pdf-demre-fig img {
+  max-width: 100%;
+  max-height: 205px;
+  object-fit: contain;
+}
+
+.book-pdf-opts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 14px;
+  margin: 6px 0;
+}
+
+.book-pdf-opt {
+  padding: 3.5px 6px;
+  font-size: 10.6pt;
+  line-height: 1.48;
+}
+
+.book-pdf-opt.is-key {
+  background: #EDF4F0;
+  border-left: 2.5pt solid #16382C;
+}
+
+.book-pdf-key-mark {
+  color: #16382C;
+}
+
+.book-pdf-opt-img {
+  max-width: 100%;
+  max-height: 92px;
+  display: block;
+  margin-top: 3px;
+}
+
+.book-pdf-sol-heading {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 11pt;
+  color: #16382C;
+  margin: 5px 0 3px;
+}
+
+.book-pdf-example-steps {
+  padding-left: 11px;
+  border-left: 1.5pt solid #D8CEBC;
+}
+
+.book-pdf-step {
+  font-size: 10.8pt;
+  line-height: 1.58;
+  margin-bottom: 4.5px;
+}
+
+.book-pdf-example-ans {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 5px;
+  font-size: 10.8pt;
+  color: #16382C;
+}
+
+.book-pdf-qed {
+  font-size: 11pt;
+  color: #16382C;
+}
+
+.book-pdf-takeaway {
+  margin-top: 5px;
+  padding: 5px 9px;
+  border-left: 2.5pt solid #A67C37;
+  background: #FAF7F0;
+  font-size: 10pt;
+  line-height: 1.5;
+}
+
+/* Errores frecuentes PDF — SIN selector descendiente `span` */
+.book-pdf-trap-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 11.8pt;
+  font-weight: 700;
+  color: #1E1B18;
+  margin-bottom: 6px;
+}
+
+.book-pdf-trap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.book-pdf-trap-wrong {
+  background: #F9EFF1;
+  border-left: 2.5pt solid #7D2638;
+  padding: 6px 9px;
+}
+
+.book-pdf-trap-right {
+  background: #EDF4F0;
+  border-left: 2.5pt solid #16382C;
+  padding: 6px 9px;
+}
+
+.book-pdf-trap-label {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.book-pdf-trap-wrong .book-pdf-trap-label { color: #7D2638; }
+.book-pdf-trap-right .book-pdf-trap-label { color: #16382C; }
+
+.book-pdf-trap-math {
+  font-size: 10.6pt;
+  line-height: 1.52;
+  color: #1E1B18;
+}
+
+.book-pdf-trap-exp {
+  margin-top: 5px;
+  font-size: 10.2pt;
+  line-height: 1.5;
+  color: #4A433B;
+}
+
+/* Fórmulas PDF */
+.book-pdf-formulas-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.book-pdf-formula-group {
+  break-inside: avoid;
+}
+
+.book-pdf-formula-group-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 12.6pt;
+  font-weight: 700;
+  color: #16382C;
+  margin-bottom: 3px;
+}
+
+.book-pdf-formula-table .fname { width: 31%; font-weight: 600; color: #363029; }
+.book-pdf-formula-table .fexpr { width: 43%; color: #16382C; font-size: 10.4pt; }
+.book-pdf-formula-table .fnote { width: 26%; color: #6B6257; font-size: 9pt; }
+
+.book-pdf-master-ch-block {
+  margin-bottom: 16px;
+}
+
+.book-pdf-master-ch-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 15pt;
+  color: #16382C;
+  margin: 10px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1.2pt solid #A67C37;
+}
+
+.book-pdf-workspace {
+  margin-top: 6px;
+}
+
+.book-pdf-hint {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 9.2pt;
+  color: #7D5817;
+  margin-bottom: 4px;
+}
+
+.book-pdf-lines {
+  height: 58px;
+  border: 0.7pt dashed #C6BAA5;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 18px,
+    #EAE2D3 18px,
+    #EAE2D3 19px
+  );
+}
+
+/* ---------- Protección estricta contra títulos / subtítulos cortados ---------- */
+.book-pdf-sec-intro {
+  break-after: avoid;
+  page-break-after: avoid;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.book-pdf-sec-head,
+.book-pdf-sec-lead,
+.book-pdf-example-head,
+.book-pdf-caption,
+.book-pdf-formula-group-title,
+.book-pdf-master-ch-title,
+.book-pdf-sol-heading {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.book-pdf-step {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.is-tall-block {
+  break-inside: auto !important;
+  page-break-inside: auto !important;
+}
+
+/* Aperturas de Tomo y Apéndice (Libro Completo M1) */
+.book-pdf-tomo-opener {
+  page-break-before: always;
+  break-before: page;
+  padding: 34mm 12mm 16mm;
+  text-align: center;
+  border-bottom: 2pt solid #A67C37;
+  margin-bottom: 18px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.book-pdf-tomo-opener-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.book-pdf-tomo-kicker {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8C6528;
+  margin-bottom: 10px;
+}
+
+.book-pdf-tomo-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 36pt;
+  font-weight: 700;
+  color: #16382C;
+  line-height: 1.08;
+  margin: 0;
+}
+
+.book-pdf-tomo-rule {
+  width: 72px;
+  height: 2.2pt;
+  background: #A67C37;
+  margin: 14px auto;
+}
+
+.book-pdf-tomo-sub {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 12.5pt;
+  line-height: 1.5;
+  color: #4A433B;
+  max-width: 140mm;
+  margin: 0 auto 20px;
+}
+
+.book-pdf-tomo-list {
+  list-style: none;
+  padding: 12px 18px;
+  margin: 18px auto 0;
+  max-width: 132mm;
+  background: #FAF7F0;
+  border-top: 1pt solid #C8B07A;
+  border-bottom: 1pt solid #C8B07A;
+  text-align: left;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 9.8pt;
+  line-height: 1.65;
+  color: #2B2621;
+}
+
+.book-pdf-tomo-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 0;
+  border-bottom: 0.5pt dotted #D8CBAE;
+}
+
+.book-pdf-tomo-list li:last-child {
+  border-bottom: none;
+}
+
+.book-pdf-tomo-ch-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  color: #8C6528;
+  margin-right: 6px;
+}
+
+.book-pdf-appendix-opener {
+  page-break-before: always;
+  break-before: page;
+  padding-top: 10mm;
+}
+
+/* Banner destacado Libro Completo M1 (Vista Materia) */
+.materia-full-m1-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: linear-gradient(135deg, #16382C 0%, #1F4B3B 100%);
+  border: 1px solid rgba(242, 207, 131, 0.45);
+  border-radius: 14px;
+  padding: 1.35rem 1.6rem;
+  margin: 1.25rem 0 1.6rem;
+  color: #FCFBF7;
+  box-shadow: 0 10px 26px rgba(22, 56, 44, 0.16);
+}
+
+.materia-full-m1-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.materia-full-m1-kicker {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #F2CF83;
+  margin-bottom: 0.35rem;
+}
+
+.materia-full-m1-copy h3 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.18;
+  color: #FFFFFF;
+  margin: 0 0 0.35rem;
+}
+
+.materia-full-m1-copy p {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: rgba(252, 251, 247, 0.88);
+  margin: 0;
+}
+
+.materia-full-m1-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  background: #F2CF83;
+  color: #16382C;
+  border: 1px solid #F2CF83;
+  border-radius: 10px;
+  padding: 0.82rem 1.35rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.materia-full-m1-cta:hover {
+  background: #F7DDA0;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.materia-full-m1-cta:active {
+  transform: translateY(0);
+}
+
+.materia-full-m1-cta:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+.book-sym-table .sym-cell,
+.book-pdf-sym-table .sym-cell {
+  font-size: 1.05em;
+  color: #16382C;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   ANULACIÓN DE RECUADROS CAFÉ/CREMA DE tokens.css EN PDFs Y GUÍAS LATEX
+   ========================================================================== */
+#book-pdf-root .katex-block-wrapper,
+.latex-guide-root .katex-block-wrapper {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0.25rem 0 !important;
+  margin: 0.45rem 0 !important;
+}
+
+.latex-guide-root .math-num-highlight {
+  font-family: inherit !important;
+  color: #000000 !important;
+  font-weight: 400 !important;
+}
+
+.latex-guide-root .ex-step-marker {
+  background: transparent !important;
+  color: #000000 !important;
+  border: none !important;
+  padding: 0 !important;
+  margin-right: 4px !important;
+  font-weight: 700 !important;
+}
+
+.latex-guide-root .math-table-wrap {
+  margin: 6px 0 8px !important;
+  overflow: visible !important;
+}
+
+.latex-guide-root .math-table {
+  width: auto !important;
+  min-width: 62% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  background: #FFFFFF !important;
+  border: 0.8pt solid #000000 !important;
+  font-family: 'IBM Plex Sans', sans-serif !important;
+  font-size: 8.8pt !important;
+  color: #000000 !important;
+}
+
+.latex-guide-root .math-table th,
+.latex-guide-root .math-table td {
+  border: 0.6pt solid #000000 !important;
+  padding: 3.5px 8px !important;
+  color: #000000 !important;
+  text-align: left !important;
+}
+
+.latex-guide-root .math-table th {
+  background: #F2F2F2 !important;
+  font-weight: 700 !important;
+}
+
+.book-pdf-guide-item .math-table-wrap {
+  margin: 6px 0 8px;
+}
+
+.book-pdf-guide-item .math-table {
+  margin: 0 auto;
+  font-size: 9pt;
+}
+
+.book-pdf-guide-item .book-pdf-svg {
+  margin: 6px auto 8px;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.book-pdf-guide-item .book-pdf-svg svg {
+  width: 100%;
+  max-width: 145mm;
+  max-height: 58mm;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ---------- Selector visible Libros de Materia vs Guías PDF ---------- */
+.materia-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.materia-mode-card {
+  text-align: left;
+  background: var(--bg-surface-elevated);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.materia-mode-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.materia-mode-card.is-selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.materia-mode-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.materia-mode-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+}
+
+.materia-mode-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+  background: var(--bg-canvas);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-pill);
+  padding: 0.16rem 0.58rem;
+}
+
+.materia-mode-badge.is-guide {
+  color: #1C1917;
+  border-color: #1C1917;
+}
+
+.materia-mode-card h3 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0.2rem 0 0;
+}
+
+.materia-mode-card p {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+  margin: 0;
+}
+
+/* Conmutador dentro del Hub de un Eje */
+.materia-hub-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.38rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.2rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.materia-hub-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.58rem 1.05rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.materia-hub-tab:hover:not(.is-active) {
+  background: var(--bg-canvas);
+  color: var(--color-primary);
+}
+
+.materia-hub-tab.is-active {
+  background: var(--color-primary);
+  color: #FFFDF9;
+}
+
+/* Hub de Guías PDF */
+.guide-hub-banner {
+  background: #FFFFFF;
+  border: 1.5px solid #1C1917;
+  border-top: 4px solid #1C1917;
+  border-radius: var(--radius-lg);
+  padding: 1.45rem 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.guide-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.guide-hub-card {
+  background: #FFFFFF;
+  border: 1.5px solid #D8CEBC;
+  border-top: 3px solid #1C1917;
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.guide-hub-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.guide-format-pill {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #000000;
+  border: 1px solid #000000;
+  border-radius: 4px;
+  padding: 0.12rem 0.48rem;
+}
+
+.guide-hub-card-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.36rem;
+  font-weight: 700;
+  color: #16382C;
+  margin: 0;
+}
+
+.guide-hub-card-desc {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+  flex: 1;
+}
+
+.guide-hub-card-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #3D3630;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.guide-hub-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.guide-hub-card-actions .btn-interactive {
+  font-size: 0.8rem;
+  padding: 0.46rem 0.8rem;
+}
+
+.web-advanced-banner {
+  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid #000000;
+  text-align: center;
+  background: #FAFAFA;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.web-advanced-banner strong {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: #000000;
+}
+
+.web-advanced-banner span {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.8rem;
+  color: #333333;
+}
+
+/* ==========================================================================
+   GUÍAS PDF — ESTILO LATEX UNIVERSITARIO BLANCO Y NEGRO (.latex-guide-*)
+   Marco teórico 1–2 págs · Cuadro Nombre/Objetivo · Preguntas 1–12 · B&N puro
+   ========================================================================== */
+.latex-guide-root {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-size: 10.6pt;
+  line-height: 1.48;
+  color: #000000;
+  background: #FFFFFF;
+}
+
+.latex-print-frame {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.latex-print-frame > thead {
+  display: table-header-group;
+}
+
+.latex-print-frame > tfoot {
+  display: table-footer-group;
+}
+
+.latex-running-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 5px;
+  border-bottom: 0.9pt solid #000000;
+  margin-bottom: 10px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 8.2pt;
+  color: #000000;
+}
+
+.latex-running-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.latex-running-brand img {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+}
+
+.latex-running-brand-txt {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.latex-running-brand-txt strong {
+  font-size: 9pt;
+  color: #000000;
+}
+
+.latex-running-brand-txt span {
+  font-size: 7.4pt;
+  color: #222222;
+}
+
+.latex-running-meta {
+  font-size: 8.4pt;
+  color: #000000;
+}
+
+.latex-running-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 5px;
+  border-top: 0.6pt solid #000000;
+  margin-top: 10px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 7.8pt;
+  color: #222222;
+}
+
+.latex-guide-title-block {
+  text-align: center;
+  padding: 2px 0 8px;
+}
+
+.latex-guide-title-block h1 {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 15.5pt;
+  font-weight: 700;
+  color: #000000;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.latex-guide-paes-line {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12.5pt;
+  font-weight: 700;
+  color: #000000;
+  margin: 1px 0;
+}
+
+.latex-guide-title-block h2 {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13pt;
+  font-weight: 700;
+  color: #000000;
+  margin: 2px 0;
+}
+
+.latex-guide-axis-line {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 10.6pt;
+  color: #000000;
+}
+
+.latex-student-box {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 12px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 9pt;
+  color: #000000;
+}
+
+.latex-student-box td {
+  border: 0.8pt solid #000000;
+  padding: 5px 8px;
+  vertical-align: top;
+}
+
+.latex-obj-cell {
+  font-size: 8.8pt;
+  line-height: 1.42;
+}
+
+/* Marco Teórico Editorial LaTeX B&N (2 páginas naturales; 3 solo si es necesario) */
+.latex-theory-page {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-size: 10.6pt;
+  line-height: 1.5;
+  color: #000000;
+}
+
+.latex-theory-heading {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12.6pt;
+  font-weight: 700;
+  color: #000000;
+  margin: 8px 0 8px;
+  padding-bottom: 3px;
+  border-bottom: 1pt solid #000000;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.latex-theory-intro {
+  font-size: 10.7pt;
+  font-style: normal;
+  line-height: 1.5;
+  color: #000000;
+  margin: 0 0 11px;
+}
+
+.latex-theory-sec {
+  margin-bottom: 12px;
+}
+
+.latex-theory-sec--tips {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.latex-theory-sec h3 {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 11.6pt;
+  font-weight: 700;
+  color: #000000;
+  margin: 12px 0 5px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.latex-sec-num {
+  margin-right: 5px;
+}
+
+.latex-theory-subhead {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 10.4pt;
+  font-weight: 700;
+  color: #000000;
+  margin: 9px 0 3px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.latex-theory-p {
+  font-size: 10.5pt;
+  line-height: 1.5;
+  color: #000000;
+  margin: 0 0 5px;
+}
+
+.latex-theory-list {
+  margin: 4px 0 7px;
+  padding-left: 19px;
+  font-size: 10.4pt;
+  line-height: 1.48;
+}
+
+.latex-theory-list li {
+  margin-bottom: 4px;
+}
+
+.latex-theory-steps {
+  margin: 4px 0 7px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.latex-theory-step-item {
+  font-size: 10.4pt;
+  line-height: 1.48;
+  margin: 0 0 3.5px 8px;
+}
+
+.latex-theory-side {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin: 4px 0 8px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.latex-theory-side-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.latex-theory-side-fig {
+  flex: 0 0 64mm;
+  max-width: 64mm;
+  margin: 0;
+  text-align: center;
+}
+
+.latex-theory-side-fig svg {
+  width: 100%;
+  max-height: 54mm;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.latex-theory-boxed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 8px 0 9px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.latex-theory-boxed-eq {
+  border: 0.9pt solid #000000;
+  padding: 5px 13px;
+  font-size: 10.8pt;
+  background: #FFFFFF;
+}
+
+.latex-theory-boxed-eq .katex-block-wrapper,
+.latex-theory-boxed-eq .katex-display,
+.latex-theory-boxed-eq .math-block,
+.latex-theory-boxed-eq .math-display {
+  margin: 0.1em 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible !important;
+}
+
+.latex-theory-boxed-note {
+  font-size: 10.3pt;
+  color: #111111;
+}
+
+.latex-theory-table-wrap {
+  margin: 7px 0 10px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.latex-theory-caption {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #000000;
+  margin: 0 0 3px;
+}
+
+.latex-theory-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.latex-theory-table th,
+.latex-theory-table td {
+  border: 0.7pt solid #000000;
+  padding: 4.5px 7px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.latex-theory-table th {
+  font-weight: 700;
+  background: #F2F2F2;
+}
+
+.latex-theory-svg {
+  margin: 8px 0 10px;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.latex-theory-svg svg {
+  width: 100%;
+  max-width: 148mm;
+  max-height: 62mm;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.latex-theory-svg-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 9px 0 11px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.latex-theory-svg-cell {
+  margin: 0;
+  text-align: center;
+}
+
+.latex-theory-svg-cell svg {
+  width: 100%;
+  max-height: 48mm;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.latex-theory-fig-cap {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 8.6pt;
+  font-weight: 600;
+  color: #111111;
+  margin-top: 4px;
+  text-align: center;
+}
+
+.latex-theory-end {
+  text-align: right;
+  font-style: italic;
+  font-size: 9.6pt;
+  color: #111111;
+  margin-top: 12px;
+}
+
+/* Tarjeta de Marco Teórico en plataforma Web (pestaña Guía) */
+.web-guide-theory-card {
+  background: #FFFFFF;
+  border: 1.5px solid #1C1917;
+  border-top: 3.5px solid #16382C;
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.35rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.web-guide-theory-card .latex-theory-page {
+  font-size: 1rem;
+  line-height: 1.58;
+}
+
+.web-guide-theory-card .latex-theory-heading {
+  font-size: 1.18rem;
+  margin-top: 0;
+}
+
+.web-guide-theory-card .latex-theory-sec h3 {
+  font-size: 1.06rem;
+}
+
+.web-guide-theory-card .latex-theory-p,
+.web-guide-theory-card .latex-theory-list,
+.web-guide-theory-card .latex-theory-step-item {
+  font-size: 0.98rem;
+}
+
+.web-guide-theory-card .latex-theory-side-fig {
+  flex: 0 0 260px;
+  max-width: 260px;
+}
+
+.web-guide-theory-card .latex-theory-side-fig svg {
+  width: 100%;
+  max-height: 220px;
+}
+
+.web-guide-theory-card .latex-theory-svg svg {
+  width: 100%;
+  max-width: 620px;
+  max-height: 270px;
+}
+
+.web-guide-theory-card .latex-theory-svg-cell svg {
+  width: 100%;
+  max-width: 340px;
+  max-height: 210px;
+}
+
+@media (max-width: 760px) {
+  .web-guide-theory-card {
+    padding: 1.1rem 1rem;
+  }
+
+  .web-guide-theory-card .latex-theory-side {
+    flex-direction: column;
+  }
+
+  .web-guide-theory-card .latex-theory-side-fig {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .web-guide-theory-card .latex-theory-svg-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ejercicios y sección Corte Puntaje Nacional */
+.latex-page-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+.latex-exercises-head {
+  margin-bottom: 10px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.latex-exercises-head h2 {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12pt;
+  font-weight: 700;
+  color: #000000;
+  margin: 0 0 3px;
+}
+
+.latex-exercises-head p {
+  font-style: italic;
+  font-size: 9.4pt;
+  color: #111111;
+  margin: 0;
+}
+
+.latex-advanced-banner {
+  border: 1pt solid #000000;
+  border-radius: 3px;
+  text-align: center;
+  padding: 6px 10px;
+  margin: 4px 0 12px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.latex-advanced-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #000000;
+}
+
+.latex-advanced-sub {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 8.6pt;
+  color: #111111;
+  margin-top: 2px;
+}
+
+.latex-guide-key-wrap {
+  margin: 8px 0 14px;
+  break-inside: avoid;
+}
+
+.latex-guide-key-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #000000;
+  margin-bottom: 4px;
+}
+
+.latex-guide-key-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.2pt;
+  color: #000000;
+}
+
+.latex-guide-key-table th,
+.latex-guide-key-table td {
+  border: 0.7pt solid #000000;
+  padding: 4px 5px;
+  text-align: center;
+}
+
+.latex-guide-key-table th {
+  background: #F2F2F2;
+  font-weight: 700;
+}
+
+.latex-guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.latex-guide-q {
+  padding: 6px 0 8px;
+  border-bottom: 0.5pt solid #D4D4D4;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.latex-guide-q:last-child {
+  border-bottom: none;
+}
+
+.latex-guide-q-stem {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.latex-guide-q-num {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 11pt;
+  font-weight: 700;
+  color: #000000;
+  min-width: 20px;
+}
+
+.latex-guide-q-text {
+  flex: 1;
+  font-size: 10.8pt;
+  line-height: 1.5;
+  color: #000000;
+}
+
+.latex-guide-opts {
+  padding-left: 24px;
+  display: grid;
+  gap: 5px 14px;
+  font-size: 10.2pt;
+  color: #000000;
+}
+
+.latex-guide-opts--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.latex-guide-opts--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.latex-guide-opts--1 {
+  grid-template-columns: 1fr;
+}
+
+.latex-guide-body-side {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-left: 24px;
+  margin-top: 6px;
+}
+
+.latex-guide-body-side .latex-guide-opts {
+  padding-left: 0;
+  flex: 1;
+  align-self: center;
+}
+
+.latex-guide-fig-side {
+  flex: 0 0 60mm;
+  max-width: 60mm;
+  margin: 0;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.latex-guide-fig-side svg {
+  width: 100%;
+  max-height: 50mm;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.latex-guide-fig-wide {
+  margin: 6px 0 8px 24px;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.latex-guide-fig-wide svg {
+  width: 100%;
+  max-width: 148mm;
+  max-height: 58mm;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.latex-guide-fig-cap {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 7.8pt;
+  font-style: italic;
+  color: #222222;
+  margin-top: 3px;
+}
+
+.latex-guide-opt {
+  line-height: 1.44;
+  padding: 1px 3px;
+}
+
+.latex-guide-opt.is-key {
+  background: #EFEFEF;
+  border-left: 2pt solid #000000;
+}
+
+.latex-guide-space {
+  height: 28mm;
+}
+
+.latex-guide-space--compact {
+  height: 20mm;
+}
+
+.latex-guide-key-legend {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 7.6pt;
+  color: #222222;
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* Badges de habilidad y figuras vectoriales en lector Web de Guías */
+.book-guide-head-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.book-hab-badge {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-pill);
+  padding: 0.14rem 0.56rem;
+}
+
+.book-guide-figure {
+  width: 100%;
+  max-width: 580px;
+  margin: 0.9rem auto 1rem;
+  padding: 0.85rem 1rem;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.book-guide-figure--side {
+  max-width: 340px;
+}
+
+.book-guide-figure--wide {
+  max-width: 580px;
+}
+
+.book-guide-figure svg {
+  width: 100%;
+  height: auto;
+  max-height: 290px;
+  display: block;
+  margin: 0 auto;
+}
+
+.book-guide-figure figcaption {
+  margin-top: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.latex-guide-q--sol {
+  break-inside: auto;
+  page-break-inside: auto;
+  padding: 9px 0 12px;
+}
+
+.latex-guide-q-top {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.latex-guide-sol {
+  margin-top: 8px;
+  margin-left: 24px;
+  padding: 8px 11px;
+  border: 0.7pt solid #000000;
+  border-left: 2.2pt solid #000000;
+  background: #FFFFFF;
+}
+
+.latex-guide-sol-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 8.8pt;
+  font-weight: 700;
+  color: #000000;
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+  border-bottom: 0.6pt solid #000000;
+}
+
+.latex-guide-step {
+  font-size: 9.9pt;
+  line-height: 1.54;
+  color: #000000;
+  margin-bottom: 6px;
+}
+
+.latex-guide-step:last-of-type {
+  margin-bottom: 2px;
+}
+
+.latex-guide-tip {
+  margin-top: 7px;
+  padding: 6px 9px;
+  background: #F6F6F6;
+  border: 0.6pt solid #000000;
+  border-left: 2.2pt solid #000000;
+  font-size: 9.3pt;
+  line-height: 1.48;
+  color: #000000;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Barra superior del capítulo y Selector Grande de 3 tarjetas */
+.book-chapter-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+  padding: 0.75rem 1.05rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.book-chapter-topbar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.book-chapter-topbar-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-accent-gold, #8C6528);
+}
+
+.book-chapter-topbar-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.book-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+  margin-bottom: 1.35rem;
+}
+
+.book-mode-card {
+  text-align: left;
+  padding: 1.12rem 1.22rem;
+  background: var(--bg-surface-elevated);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.book-mode-card:hover:not(.is-active) {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.book-mode-card.is-active {
+  border: 2px solid var(--color-primary);
+  background: var(--color-primary-soft);
+  box-shadow: 0 4px 14px rgba(22, 56, 44, 0.12);
+}
+
+.book-mode-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.book-mode-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.book-mode-card.is-active .book-mode-icon {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFDF9;
+}
+
+.book-mode-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.28rem;
+}
+
+.book-mode-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 0.14rem 0.55rem;
+  white-space: nowrap;
+}
+
+.book-mode-active-pill {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #FFFDF9;
+  background: var(--color-primary);
+  border-radius: var(--radius-pill);
+  padding: 0.12rem 0.56rem;
+  white-space: nowrap;
+}
+
+.book-mode-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.22;
+  margin-top: 0.15rem;
+}
+
+.book-mode-desc {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.46;
+  color: var(--text-secondary);
+}
+
+.book-guide-tip {
+  margin-top: 0.75rem;
+  line-height: 1.56;
+}
+
+@media (max-width: 860px) {
+  .book-mode-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .materia-mode-grid,
+  .guide-hub-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 15mm 16mm;
+  @bottom-center {
+    content: "Pág. " counter(page) " de " counter(pages);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8pt;
+    color: #6B6257;
+    vertical-align: top;
+    padding-top: 3mm;
+  }
+}
+
+@page cover {
+  size: A4 portrait;
+  margin: 0;
+  @bottom-center {
+    content: none;
+  }
+}
+
+/* ---------- Responsive Web ---------- */
+@media (max-width: 960px) {
+  .book-reader-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .book-toc-aside {
+    position: static;
+  }
+
+  .book-toc-card {
+    max-height: none;
+  }
+
+  .chapter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .book-hub-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .chapter-grid,
+  .book-traps-grid,
+  .book-demre-opts,
+  .book-qc-options,
+  .book-trap-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .book-paper-stage,
+  .book-paper-stage--wide {
+    padding: 1.4rem 1.2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .book-web-cover {
+    min-height: 440px;
+  }
+
+  .book-web-cover-band {
+    width: 16px;
+  }
+
+  .book-web-cover-sheet {
+    padding: 2.8rem 1.25rem 2.2rem;
+  }
+
+  .book-cover-publisher {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .book-toolbar-actions,
+  .book-hub-actions,
+  .book-tab-head-btns,
+  .book-bottom-cta-btns {
+    width: 100%;
+  }
+
+  .book-toolbar-actions .btn-interactive,
+  .book-hub-actions .btn-interactive,
+  .book-tab-head-btns .btn-interactive,
+  .book-bottom-cta-btns .btn-interactive {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+/* --- Optimizaciones exclusivas para celular (iPhone / Android) --- */
+@media screen and (max-width: 768px) {
+  .book-reader-layout > *,
+  .book-paper-stage,
+  .book-section,
+  .book-example-card,
+  .book-demre-card,
+  .book-guide-card,
+  .book-formula-card,
+  .latex-theory-web,
+  .book-guide-figure {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .book-table-wrap,
+  .book-formula-table-wrap,
+  .latex-theory-table-wrap,
+  .katex-block-wrapper,
+  .katex-display {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .book-paper-stage svg,
+  .book-paper-stage img,
+  .latex-theory-web svg,
+  .book-guide-figure svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .latex-theory-side {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .book-tab-btn,
+  .materia-mode-btn,
+  .book-qc-opt,
+  .book-guide-opt {
+    min-height: 44px;
+  }
+
+  .book-paper-stage,
+  .latex-theory-web {
+    overflow-wrap: anywhere;
+  }
+
+  .materia-full-m1-banner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.15rem 1.1rem;
+    gap: 1rem;
+  }
+
+  .materia-full-m1-copy h3 {
+    font-size: 1.32rem;
+  }
+
+  .materia-full-m1-cta {
+    width: 100%;
+    min-height: 44px;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .book-tabs-bar,
+  .book-tab-strip {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .book-paper-stage,
+  .book-paper-stage--wide {
+    padding: 1.05rem 0.9rem;
+  }
+
+  .book-paper-stage .katex {
+    font-size: 0.95em;
+  }
+}
+
+@media print {
+  #book-pdf-root {
+    margin: 0;
+    padding: 0;
+  }
+
+  .katex-inline-wrapper,
+  .katex-block-wrapper,
+  .katex-display,
+  .katex,
+  .book-table-wrap,
+  .book-formula-table-wrap,
+  .latex-theory-table-wrap {
+    overflow: visible !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+  }
+
+  .katex-inline-wrapper {
+    display: inline !important;
+  }
+}

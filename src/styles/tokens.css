@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Sigma PAES — Sistema Visual "Old Money / Editorial Académico"
+   Paleta cálida en beige crema, marfil, verde bosque, oro viejo y borgoña
+   ========================================================================== */
+
+:root {
+  /* Marca Principal: Verde Bosque Profundo & Oro Viejo */
+  --color-primary: #16382C;
+  --color-primary-hover: #0F2920;
+  --color-primary-soft: #E9F0EC;
+  --color-primary-border: #C3D6CC;
+
+  --color-gold: #A67C37;
+  --color-gold-hover: #8C6528;
+  --color-gold-soft: #F7EFE0;
+  --color-gold-border: #E5D1A8;
+
+  /* Superficies cálidas tipo papel editorial (cero blanco clínico) */
+  --bg-canvas: #F3EEE4;
+  --bg-surface: #FBF8F2;
+  --bg-surface-elevated: #FFFDF9;
+  --bg-subtle: #EAE2D3;
+  --border-subtle: #DFD5C3;
+  --border-strong: #C9BBA4;
+
+  /* Texto en carbón cálido / espresso */
+  --text-primary: #1C1917;
+  --text-secondary: #4D4740;
+  --text-muted: #787066;
+
+  /* Acentos Heráldicos para los 4 Ejes y Accesos (Old Money) */
+  --axis-emerald: #1B4D3E;
+  --axis-emerald-soft: #E8F2EE;
+  --axis-emerald-border: #BBD6CB;
+  --axis-emerald-rgb: 27, 77, 62;
+
+  --axis-burgundy: #7D2638;
+  --axis-burgundy-soft: #F7E9EC;
+  --axis-burgundy-border: #E2BCC4;
+  --axis-burgundy-rgb: 125, 38, 56;
+
+  --axis-amber: #9E6B24;
+  --axis-amber-soft: #F8EFE0;
+  --axis-amber-border: #E4CCA0;
+  --axis-amber-rgb: 158, 107, 36;
+
+  --axis-plum: #4F3257;
+  --axis-plum-soft: #F1EAF4;
+  --axis-plum-border: #D2C0D9;
+  --axis-plum-rgb: 79, 50, 87;
+
+  /* Tipografías */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radios */
+  --radius-sm: 9px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 9999px;
+
+  /* Sombras cálidas (tinte sepia/carbón) */
+  --shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.05);
+  --shadow-sm: 0 4px 12px -2px rgba(28, 25, 23, 0.07), 0 1px 3px rgba(28, 25, 23, 0.04);
+  --shadow-md: 0 14px 30px -8px rgba(28, 25, 23, 0.13), 0 4px 10px -4px rgba(28, 25, 23, 0.06);
+  --shadow-lg: 0 22px 44px -12px rgba(22, 56, 44, 0.18), 0 6px 14px -4px rgba(28, 25, 23, 0.08);
+  --shadow-drawer: 0 24px 56px -12px rgba(28, 25, 23, 0.28);
+
+  /* Curvas fluidas */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.52, 0.64, 1);
+
+  --topbar-height: 66px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  min-height: 100vh;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+h1, h2 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+h3, h4 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+button, input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* KaTeX en tono carbón cálido */
+.katex {
+  font-size: 1.06em;
+  color: var(--text-primary);
+}
+
+.katex-block-wrapper {
+  margin: 0.75rem 0;
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  text-align: center;
+}

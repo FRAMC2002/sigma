@@ -1,0 +1,612 @@
+/* ==========================================================================
+   Sigma PAES — Animaciones Fluidas, Expresivas y Elegantes (Old Money)
+   ========================================================================== */
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ripplePress {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(4.2);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.view-enter {
+  animation: pageFadeIn 0.36s var(--ease-smooth);
+}
+
+.stagger-item {
+  opacity: 0;
+  animation: pageFadeIn 0.44s var(--ease-smooth) forwards;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+/* ---------- Tarjetas Interactivas (Accesos Rápidos & Ejes 2×2) ---------- */
+.interactive-card,
+.axis-card {
+  --card-accent: var(--color-primary);
+  --card-soft: var(--color-primary-soft);
+  --card-border: var(--color-primary-border);
+  --card-rgb: 22, 56, 44;
+
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.34s var(--ease-spring),
+    border-color 0.24s var(--ease-smooth),
+    box-shadow 0.3s var(--ease-smooth),
+    background-color 0.24s var(--ease-smooth);
+  will-change: transform;
+}
+
+/* ---------- Temas de Color por Tarjeta (Heraldic Old Money) ---------- */
+.interactive-card.theme-emerald,
+.axis-card.theme-emerald,
+.theme-emerald {
+  --card-accent: var(--axis-emerald);
+  --card-soft: var(--axis-emerald-soft);
+  --card-border: var(--axis-emerald-border);
+  --card-rgb: var(--axis-emerald-rgb);
+}
+
+.interactive-card.theme-burgundy,
+.axis-card.theme-burgundy,
+.theme-burgundy {
+  --card-accent: var(--axis-burgundy);
+  --card-soft: var(--axis-burgundy-soft);
+  --card-border: var(--axis-burgundy-border);
+  --card-rgb: var(--axis-burgundy-rgb);
+}
+
+.interactive-card.theme-amber,
+.axis-card.theme-amber,
+.theme-amber {
+  --card-accent: var(--axis-amber);
+  --card-soft: var(--axis-amber-soft);
+  --card-border: var(--axis-amber-border);
+  --card-rgb: var(--axis-amber-rgb);
+}
+
+.interactive-card.theme-plum,
+.axis-card.theme-plum,
+.theme-plum {
+  --card-accent: var(--axis-plum);
+  --card-soft: var(--axis-plum-soft);
+  --card-border: var(--axis-plum-border);
+  --card-rgb: var(--axis-plum-rgb);
+}
+
+/* Luz radial cálida que sigue el cursor */
+.interactive-card::before,
+.axis-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(var(--card-rgb), 0.09),
+    rgba(var(--card-rgb), 0.02) 45%,
+    transparent 72%
+  );
+  transition: opacity 0.28s var(--ease-smooth);
+  z-index: 0;
+}
+
+/* Cinta superior de color que se despliega suavemente al pasar el mouse */
+.interactive-card::after,
+.axis-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: var(--card-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.36s var(--ease-smooth);
+  z-index: 2;
+}
+
+.interactive-card > *,
+.axis-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.interactive-card:hover,
+.axis-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--card-accent);
+  background: var(--bg-surface-elevated);
+  box-shadow:
+    0 18px 34px -10px rgba(var(--card-rgb), 0.20),
+    0 6px 14px -4px rgba(28, 25, 23, 0.08);
+}
+
+.interactive-card:hover::before,
+.axis-card:hover::before {
+  opacity: 1;
+}
+
+.interactive-card:hover::after,
+.axis-card:hover::after {
+  transform: scaleX(1);
+}
+
+.interactive-card:active,
+.axis-card:active {
+  transform: translateY(-1px) scale(0.968);
+  transition-duration: 0.11s;
+}
+
+/* Ícono de tarjeta: giro sutil + relleno completo de color al hover */
+.icon-lift {
+  transition:
+    transform 0.34s var(--ease-spring),
+    background-color 0.24s var(--ease-smooth),
+    color 0.24s var(--ease-smooth),
+    box-shadow 0.28s var(--ease-smooth);
+}
+
+.interactive-card:hover .icon-lift,
+.axis-card:hover .icon-lift {
+  transform: scale(1.1) rotate(-4deg);
+  background: var(--card-accent);
+  color: #FFFDF9;
+  box-shadow: 0 8px 18px -4px rgba(var(--card-rgb), 0.38);
+}
+
+/* Anillo de porcentaje que reacciona suavemente al pasar el mouse */
+.axis-ring-wrap {
+  transition: transform 0.34s var(--ease-spring);
+}
+
+.axis-card:hover .axis-ring-wrap {
+  transform: scale(1.08);
+}
+
+/* Desplazamiento elástico de flechas */
+.arrow-shift {
+  transition: transform 0.28s var(--ease-spring);
+}
+
+.interactive-card:hover .arrow-shift,
+.axis-card:hover .arrow-shift,
+.btn-interactive:hover .arrow-shift {
+  transform: translateX(5px);
+}
+
+/* Destello elegante en barra de progreso al pasar el mouse sobre un eje */
+.axis-bar-track {
+  position: relative;
+  overflow: hidden;
+}
+
+.axis-card:hover .axis-bar-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 253, 249, 0.7), transparent);
+  animation: shimmerBar 0.85s var(--ease-smooth);
+}
+
+/* ---------- Botones táctiles ---------- */
+.btn-interactive {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition:
+    transform 0.26s var(--ease-spring),
+    background-color 0.2s var(--ease-smooth),
+    border-color 0.2s var(--ease-smooth),
+    box-shadow 0.24s var(--ease-smooth),
+    color 0.2s var(--ease-smooth);
+}
+
+.btn-interactive:hover {
+  transform: translateY(-2px);
+}
+
+.btn-interactive:active {
+  transform: translateY(0) scale(0.965);
+  transition-duration: 0.09s;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #FFFDF9;
+  padding: 0.8rem 1.25rem;
+  font-size: 0.94rem;
+  box-shadow: 0 4px 12px -2px rgba(22, 56, 44, 0.32);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+  box-shadow: 0 10px 22px -4px rgba(22, 56, 44, 0.40);
+}
+
+.btn-outline {
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  padding: 0.74rem 1.2rem;
+  font-size: 0.92rem;
+}
+
+.btn-outline:hover {
+  background: var(--color-gold-soft);
+  border-color: var(--color-gold);
+  color: var(--color-primary);
+}
+
+/* Elementos del menú lateral desplegable */
+.drawer-link {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.24s var(--ease-spring),
+    background-color 0.2s var(--ease-smooth),
+    color 0.2s var(--ease-smooth);
+}
+
+.drawer-link:hover:not(.is-active) {
+  transform: translateX(5px);
+  background: var(--bg-subtle);
+  color: var(--color-primary);
+}
+
+.drawer-link:active {
+  transform: scale(0.975);
+}
+
+/* Onda táctil al pulsar (hereda el color --card-rgb de cada tarjeta/eje) */
+.click-ripple {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--card-rgb, 166, 124, 55), 0.36) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 10;
+  animation: ripplePress 0.55s var(--ease-smooth) forwards;
+}
+
+.btn-primary .click-ripple {
+  background: radial-gradient(circle, rgba(223, 190, 123, 0.48) 0%, transparent 70%);
+}
+
+/* ---------- Animaciones modernas globales (Sigma PAES 2027) ---------- */
+@keyframes ambientFloatA {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(4%, 6%, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-3%, 3%, 0) scale(0.97);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+}
+
+@keyframes ambientFloatB {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  35% {
+    transform: translate3d(-5%, -4%, 0) scale(1.05);
+  }
+  70% {
+    transform: translate3d(3%, -6%, 0) scale(0.96);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+}
+
+@keyframes loginCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes optionPop {
+  0% {
+    transform: scale(0.975);
+  }
+  55% {
+    transform: scale(1.018);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes questionSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes goldFocusPulse {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(217, 155, 38, 0.72),
+      0 14px 30px -12px rgba(22, 56, 44, 0.38);
+  }
+  45% {
+    box-shadow:
+      0 0 0 10px rgba(240, 198, 107, 0.35),
+      0 18px 36px -10px rgba(22, 56, 44, 0.44);
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(240, 198, 107, 0),
+      0 14px 30px -12px rgba(22, 56, 44, 0.38);
+  }
+}
+
+@keyframes barGrowX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes lineDraw {
+  from {
+    stroke-dashoffset: 1400;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.bar-grow {
+  transform-origin: left center;
+  animation: barGrowX 0.72s var(--ease-smooth) forwards;
+}
+
+.chart-line-draw {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 0;
+  animation: lineDraw 1.05s var(--ease-smooth) forwards;
+}
+
+.modal-pop-in {
+  animation: modalPopIn 0.32s var(--ease-spring);
+}
+
+/* ---------- Scroll Reveal (IntersectionObserver) ---------- */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.52s var(--ease-smooth),
+    transform 0.6s var(--ease-spring);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Acciones del encabezado de Inicio + Botón Dorado UTP ---------- */
+.home-greeting-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.home-teacher-top-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  padding: 0.74rem 1.18rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, #D99B26 0%, #F0C66B 100%);
+  color: #102B22;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  border: 1px solid rgba(138, 96, 16, 0.38);
+  box-shadow:
+    0 6px 16px -6px rgba(182, 127, 24, 0.46),
+    inset 0 1px 0 rgba(255, 250, 232, 0.65);
+  white-space: nowrap;
+  transition:
+    transform 0.28s var(--ease-spring),
+    box-shadow 0.26s var(--ease-smooth),
+    border-color 0.24s var(--ease-smooth),
+    filter 0.24s var(--ease-smooth);
+}
+
+.home-teacher-top-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 253, 244, 0.48),
+    transparent
+  );
+  transform: translateX(-160%) skewX(-20deg);
+  transition: transform 0.62s var(--ease-smooth);
+}
+
+.home-teacher-top-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(138, 96, 16, 0.56);
+  filter: brightness(1.03);
+  box-shadow:
+    0 12px 24px -8px rgba(182, 127, 24, 0.54),
+    inset 0 1px 0 rgba(255, 252, 240, 0.78);
+}
+
+.home-teacher-top-btn:hover::after {
+  transform: translateX(280%) skewX(-20deg);
+}
+
+.home-teacher-top-btn:active {
+  transform: translateY(0) scale(0.968);
+  transition-duration: 0.1s;
+}
+
+.home-teacher-top-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Pulso dorado único al desplazarse al spotlight docente desde el botón superior */
+.home-teacher-spotlight.is-highlighted {
+  animation: goldFocusPulse 1.6s ease-out 1;
+  border-color: #F0C66B;
+}
+
+/* ---------- Transiciones suaves en anillos y barras de progreso ---------- */
+.axis-ring-fg {
+  transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.axis-bar-fill,
+.axis-breakdown-bar-fill {
+  transform-origin: left center;
+  transition:
+    width 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s var(--ease-smooth);
+}
+
+/* Elevación moderna sutil en tarjetas de métricas, ensayos y capítulos */
+.stat-card,
+.ensayo-pick-card,
+.chapter-card {
+  transition:
+    transform 0.3s var(--ease-spring),
+    border-color 0.22s var(--ease-smooth),
+    box-shadow 0.28s var(--ease-smooth);
+}
+
+.stat-card:hover,
+.ensayo-pick-card:hover,
+.chapter-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -12px rgba(22, 56, 44, 0.16);
+}
+
+/* Inclinación 3D sutil solo en escritorio con puntero fino */
+@media (hover: hover) and (pointer: fine) {
+  .interactive-card:hover,
+  .axis-card:hover {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+  }
+}
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .stagger-item,
+  .view-enter,
+  .modal-pop-in,
+  .bar-grow,
+  .chart-line-draw,
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-visible,
+  .login-card,
+  .question-card,
+  .question-stage,
+  .option-card,
+  .option-btn,
+  .home-teacher-spotlight.is-highlighted {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .stagger-item,
+  .reveal-on-scroll,
+  .view-enter {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

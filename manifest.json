@@ -1,0 +1,19 @@
+{
+  "name": "Sigma PAES · Aula Virtual Matemática M1",
+  "short_name": "Sigma PAES",
+  "description": "Plataforma de preparación PAES Matemática M1 con más de 300 preguntas DEMRE, ensayos cronometrados, libros descargables y Panel Docente UTP.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F8F5EE",
+  "theme_color": "#16382C",
+  "lang": "es-CL",
+  "icons": [
+    {
+      "src": "./public/icons/sigma-paes-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
