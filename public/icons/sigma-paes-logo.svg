@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="oldMoneyGrad" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#143328"/>
+      <stop offset="60%" stop-color="#1C4636"/>
+      <stop offset="100%" stop-color="#235744"/>
+    </linearGradient>
+    <linearGradient id="goldStroke" x1="36" y1="24" x2="98" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6E6C2"/>
+      <stop offset="55%" stop-color="#DFBE7B"/>
+      <stop offset="100%" stop-color="#C59B4E"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#oldMoneyGrad)"/>
+  <rect x="7" y="7" width="114" height="114" rx="25" stroke="#DFBE7B" stroke-opacity="0.38" stroke-width="2"/>
+  <!-- Símbolo Sigma geométrico en marfil cálido -->
+  <path d="M89 36H39L66 64L39 92H87" stroke="#FDFBF5" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Remate ascendente dorado -->
+  <path d="M83 27L96 36L83 45" stroke="url(#goldStroke)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Punto de precisión dorado -->
+  <circle cx="94" cy="92" r="5.5" fill="#DFBE7B"/>
+</svg>
